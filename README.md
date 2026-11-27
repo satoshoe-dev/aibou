@@ -181,8 +181,10 @@ Files named like tokens, passwords or keys are refused everywhere; still, do not
 hold secrets. What it reads goes to the chat provider along with your message. The model gets no
 shell and none of Claude Code's own tools: it reads through three tools that the daemon serves
 (`aiboud --mcp`), the same ones the other providers get. Changes come as cards with a button and
-nothing runs until you click it. A block list stops root rights and
-restarts of DMS or niri regardless of what the model says. If you keep a Claude Code skill about
+nothing runs until you click it. That click is the real safeguard, so read each card before you
+press the button. A block list additionally stops root rights, recursive deletes and
+restarts of DMS or niri regardless of what the model says, but a list of patterns can always be
+worked around; treat it as a net for obvious mistakes, not as a guarantee. If you keep a Claude Code skill about
 your desktop in `~/.claude/skills/desktop` (or set `AIBOU_SKILL_DIR`), it is read into the help.
 
 Your own read-only commands and block rules go into `~/.config/aibou/desktop-help.json`. A

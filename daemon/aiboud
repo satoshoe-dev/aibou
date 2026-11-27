@@ -1732,8 +1732,9 @@ BLOCKED = [
     (r"systemctl\s+--user\s+(restart|stop|kill|disable|mask)\s+(dms|niri)", "only by hand"),
     (r"niri\s+msg\s+action\s+(quit|power-off|focus-|move-.*workspace)", "changes the running session"),
     (r"\b(reboot|poweroff|shutdown|halt)\b|loginctl\s+(terminate|kill)", "ends the session"),
-    (r"\b(pkill|pgrep|killall)\b|\bkill\s+-9", "processes only by PID, and not from here"),
-    (r"\brm\s+-[a-z]*r|\brm\s+-[a-z]*f", "deletes recursively or without asking"),
+    (r"\b(pkill|pgrep|killall)\b|\bkill\s+(-9|-s\s*(9|kill)|-kill)\b", "processes only by PID, and not from here"),
+    (r"\brm\s+(-[a-z]*[rf]|--(recursive|force))", "deletes recursively or without asking"),
+    (r"\bfind\b.*\s-(delete|exec\s+rm)\b|\b(shred|mkfs|dd)\b|shutil\.rmtree|os\.(remove|rmdir|unlink)", "deletes files"),
     (r"/usr/(bin|share|local/bin)/|/run/user/\d+/danklinux|\.config/niri/dms/", "protected place"),
 ]
 # one's own additions: {"readCommands": ["mytool status", "mytool show *", …], "blocked": [["regex", "why"], …]}
@@ -1857,8 +1858,12 @@ def persona(skin, lang, desktop=False):
 
 
 def blocked(cmd):
+    # A rule list is only a hint, never the protection: the protection is that nothing runs without
+    # the user's click on the card. Still, make the obvious tricks harder: ignore case, and check the
+    # command once more with quotes and backslashes removed (s''udo, r\m, "rm" -R).
+    flach = " ".join(re.sub(r"[\"'\\]", "", cmd).split())
     for rx, why in blocked_rules():
-        if re.search(rx, cmd):
+        if re.search(rx, cmd, re.I) or re.search(rx, flach, re.I):
             return why
     return None
 
