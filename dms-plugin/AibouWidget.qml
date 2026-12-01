@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 // Control Center tile for Aibou. Aibou itself runs as its own Quickshell
 // instance (aibou.service); this tile only calls its helper `aibou`.
@@ -28,9 +29,9 @@ PluginComponent {
         return s === "none" ? "kuro" : s;
     }
 
-    // The tile shows the figure itself where DankIcon can draw images (it
+    // The tile shows the figure itself where DIcon can draw images (it
     // then has the property isImage); otherwise a plain symbol.
-    DankIcon {
+    DIcon {
         id: iconProbe
         visible: false
     }
@@ -150,7 +151,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: modelData.icon
                                     size: Theme.iconSizeSmall
                                     color: Theme.primary
