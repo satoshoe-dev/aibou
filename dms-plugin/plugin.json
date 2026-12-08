@@ -2,7 +2,7 @@
     "id": "aibou",
     "name": "Aibou",
     "description": "Control Center tile and settings for Aibou, small companions that live behind your windows",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "satoshoe",
     "license": "MIT",
     "type": "composite",
