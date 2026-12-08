@@ -16,7 +16,7 @@
     },
     "settings": "./AibouSettings.qml",
     "icon": "mood",
-    "requires_dms": ">=1.6.1",
+    "requires_dms": ">=2.0.0",
     "dependencies": [
         "aibou"
     ],

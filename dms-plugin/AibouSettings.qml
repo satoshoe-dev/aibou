@@ -7,6 +7,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -544,13 +545,13 @@ PluginSettings {
                     Row {
                         width: parent.width
                         spacing: Theme.spacingS
-                        DankTextField {
+                        DTextField {
                             width: parent.width - kindGroup.width - delBtn.width - Theme.spacingS * 2
                             text: entry.modelData.name
                             placeholderText: I18n.trFor("aibou", "Name in the chat window")
                             onEditingFinished: if (text !== entry.modelData.name) prov.change(entry.index, "name", text)
                         }
-                        DankButtonGroup {
+                        DButtonGroup {
                             id: kindGroup
                             size: "small"
                             model: ["OpenAI", "Anthropic"]
@@ -563,25 +564,25 @@ PluginSettings {
                                 prov.change(entry.index, "url", kind === "anthropic" ? "https://api.anthropic.com" : "https://api.openai.com/v1")
                             }
                         }
-                        DankActionButton {
+                        DActionButton {
                             id: delBtn
                             iconName: "delete"
                             onClicked: prov.remove(entry.index)
                         }
                     }
-                    DankTextField {
+                    DTextField {
                         width: parent.width
                         text: entry.modelData.url || ""
                         placeholderText: I18n.trFor("aibou", "Address (base URL)")
                         onEditingFinished: if (text !== entry.modelData.url) prov.change(entry.index, "url", text.trim())
                     }
-                    DankTextField {
+                    DTextField {
                         width: parent.width
                         text: entry.modelData.model || ""
                         placeholderText: entry.modelData.kind === "anthropic" ? "claude-sonnet-5-5" : "gpt-4o-mini · llama3.2 · mistral-small-latest"
                         onEditingFinished: if (text !== entry.modelData.model) prov.change(entry.index, "model", text.trim())
                     }
-                    DankTextField {
+                    DTextField {
                         width: parent.width
                         echoMode: TextInput.Password
                         showPasswordToggle: true
@@ -594,7 +595,7 @@ PluginSettings {
                     Row {
                         width: parent.width
                         spacing: Theme.spacingM
-                        DankButton {
+                        DButton {
                             id: testBtn
                             text: testProc.running ? I18n.trFor("aibou", "Testing …") : I18n.trFor("aibou", "Test")
                             iconName: "network_check"
@@ -636,7 +637,7 @@ PluginSettings {
                 }
             }
         }
-        DankButton {
+        DButton {
             text: I18n.trFor("aibou", "Add provider")
             iconName: "add"
             onClicked: prov.add()
