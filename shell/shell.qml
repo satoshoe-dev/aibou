@@ -719,6 +719,13 @@ ShellRoot {
         // one pixel at the far left, under the bar's own glass, keeps the
         // region from ever being empty (empty means the whole surface)
         Item { id: blurAnchor; x: 0; y: 0; width: 1; height: 1 }
+        // Quickshell rebuilds a region only when its own item moves or
+        // resizes, not when an ancestor does: the slices sit still inside a
+        // dome that slides along the frame, so their blur stayed behind where
+        // he had been. Each dome reports its moves and the region is rebuilt.
+        function blurMoved() { if (!blurPending) { blurPending = true; Qt.callLater(rebuildBlur) } }
+        property bool blurPending: false
+        function rebuildBlur() { blurPending = false; dockBlur.changed() }
         // the whole screen high: put in the bar by hand, he can sit anywhere along it
         anchors { left: true; right: true; top: true; bottom: true }
         // dockPos is in stage coordinates; this surface starts that much higher
@@ -742,6 +749,7 @@ ShellRoot {
         DockHit { id: dhit3; c: c3; idx: 3; winLift: dockWin.lift }
         DockHit { id: dhit4; c: c4; idx: 4; winLift: dockWin.lift }
         BackgroundEffect.blurRegion: Region {
+            id: dockBlur
             item: blurAnchor
             Region { item: blob0.slices[0] || null }
             Region { item: blob0.slices[1] || null }
@@ -811,10 +819,13 @@ ShellRoot {
             readonly property var slices: item ? item.slices : []
             active: c0.active && c0.place === "dock" && c0.dockSide !== "top" && !world.fullscreen
             x: at.x; y: at.y + dockWin.lift
+            onXChanged: dockWin.blurMoved()
+            onYChanged: dockWin.blurMoved()
             sourceComponent: DockBlob {
                 st: c0
                 visible: c0.dockRise > 0.01
                 turn: stage.dockTurn(c0)
+                onTurnChanged: dockWin.blurMoved()
             }
         }
         Loader {
@@ -824,10 +835,13 @@ ShellRoot {
             readonly property var slices: item ? item.slices : []
             active: c1.active && c1.place === "dock" && c1.dockSide !== "top" && !world.fullscreen
             x: at.x; y: at.y + dockWin.lift
+            onXChanged: dockWin.blurMoved()
+            onYChanged: dockWin.blurMoved()
             sourceComponent: DockBlob {
                 st: c1
                 visible: c1.dockRise > 0.01
                 turn: stage.dockTurn(c1)
+                onTurnChanged: dockWin.blurMoved()
             }
         }
         Loader {
@@ -837,10 +851,13 @@ ShellRoot {
             readonly property var slices: item ? item.slices : []
             active: c2.active && c2.place === "dock" && c2.dockSide !== "top" && !world.fullscreen
             x: at.x; y: at.y + dockWin.lift
+            onXChanged: dockWin.blurMoved()
+            onYChanged: dockWin.blurMoved()
             sourceComponent: DockBlob {
                 st: c2
                 visible: c2.dockRise > 0.01
                 turn: stage.dockTurn(c2)
+                onTurnChanged: dockWin.blurMoved()
             }
         }
         Loader {
@@ -850,10 +867,13 @@ ShellRoot {
             readonly property var slices: item ? item.slices : []
             active: c3.active && c3.place === "dock" && c3.dockSide !== "top" && !world.fullscreen
             x: at.x; y: at.y + dockWin.lift
+            onXChanged: dockWin.blurMoved()
+            onYChanged: dockWin.blurMoved()
             sourceComponent: DockBlob {
                 st: c3
                 visible: c3.dockRise > 0.01
                 turn: stage.dockTurn(c3)
+                onTurnChanged: dockWin.blurMoved()
             }
         }
         Loader {
@@ -863,10 +883,13 @@ ShellRoot {
             readonly property var slices: item ? item.slices : []
             active: c4.active && c4.place === "dock" && c4.dockSide !== "top" && !world.fullscreen
             x: at.x; y: at.y + dockWin.lift
+            onXChanged: dockWin.blurMoved()
+            onYChanged: dockWin.blurMoved()
             sourceComponent: DockBlob {
                 st: c4
                 visible: c4.dockRise > 0.01
                 turn: stage.dockTurn(c4)
+                onTurnChanged: dockWin.blurMoved()
             }
         }
     }
